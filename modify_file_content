@@ -1,0 +1,39 @@
+def modify_file_content(content):
+    """
+    Modify the content before writing to the new file.
+    For example, convert all text to uppercase.
+    """
+    return content.upper()
+
+
+def read_and_write_file():
+    """Read a file and write a modified version to a new file, with error handling."""
+    filename = input("Enter the name of the file to read: ")
+
+    try:
+        # Try to open and read the file
+        with open(filename, "r") as file:
+            content = file.read()
+
+        # Modify the content
+        modified_content = modify_file_content(content)
+
+        # Create a new output filename
+        new_filename = "modified_" + filename
+
+        # Write the modified content to a new file
+        with open(new_filename, "w") as new_file:
+            new_file.write(modified_content)
+
+        print(f"✅ File successfully modified and saved as '{new_filename}'.")
+
+    except FileNotFoundError:
+        print("❌ Error: The file you entered does not exist.")
+    except PermissionError:
+        print("❌ Error: You do not have permission to read or write this file.")
+    except Exception as e:
+        print(f"❌ An unexpected error occurred: {e}")
+
+
+# Run the program
+read_and_write_file()
